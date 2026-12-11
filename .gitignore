@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment variables & secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# GCP / cloud keys
+*service-account*.json
+gcp-key*.json
+credentials*.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# React Native / Android build artifacts
+task4/mobile/android/.gradle/
+task4/mobile/android/app/build/
+task4/mobile/android/build/
+*.jks
+*.keystore
+*.hprof
+*.apk
+!task4/releases/*.apk
