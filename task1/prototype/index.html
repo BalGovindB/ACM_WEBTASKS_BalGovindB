@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACM Student Chapter Portal — Redesign Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#home">
+        <span class="brand-badge">ACM</span>
+        <span>Student Chapter</span>
+      </a>
+
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        Menu
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#sigs">SIGs</a>
+        <a href="#events">Events</a>
+        <a href="#projects">Achievements</a>
+        <a href="#team">Team</a>
+        <a href="#resources">Resources</a>
+        <a class="btn btn-primary btn-sm" href="#join">Join ACM</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Home / Landing Page -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">ACM INDIA STUDENT CHAPTER · AMRITAPURI</p>
+          <h1>Learn by building with peers who ship real tech.</h1>
+          <p class="lead">
+            Explore four technical Special Interest Groups, join hands-on workshops,
+            compete in ICPC &amp; CTFs, and collaborate on open-source software.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#sigs">Explore Technical SIGs</a>
+            <a class="btn btn-secondary" href="#events">Upcoming Workshops</a>
+          </div>
+        </div>
+
+        <div class="metrics-grid" aria-label="Chapter impact highlights">
+          <article class="metric-card">
+            <span class="metric-value">150+</span>
+            <span class="metric-label">Active Student Members</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-value">4 SIGs</span>
+            <span class="metric-label">AI, Cyber, DEV &amp; Glitch</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-value">35+</span>
+            <span class="metric-label">Workshops &amp; Hackathons</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-value">National</span>
+            <span class="metric-label">ICPC, SIH &amp; CTF Finalists</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About ACM -->
+    <section id="about" class="section">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">01 · ABOUT THE CHAPTER</p>
+          <h2>Peer-driven engineering outside the classroom</h2>
+        </header>
+        <div class="card-grid cols-3">
+          <article class="card">
+            <h3>Mentorship First</h3>
+            <p>
+              Senior SIG leads guide newcomers through weekly labs, bridge courses,
+              and code reviews so no beginner feels stuck.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Open-Source Culture</h3>
+            <p>
+              Every project, CTF write-up, and workshop starter repository is built
+              openly on GitHub for the campus community.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Global ACM Access</h3>
+            <p>
+              Members connect with the global ACM community, ACM Digital Library
+              publications, and national student symposia.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Technical Domains and SIGs -->
+    <section id="sigs" class="section section-alt">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">02 · SPECIAL INTEREST GROUPS</p>
+          <h2>Pick a lab and start building</h2>
+        </header>
+
+        <div class="sig-tabs" role="tablist" aria-label="Technical SIG domains">
+          <button class="sig-tab is-active" role="tab" aria-selected="true" data-sig="ai" type="button">SIG AI</button>
+          <button class="sig-tab" role="tab" aria-selected="false" data-sig="cyber" type="button">SIG Cyber</button>
+          <button class="sig-tab" role="tab" aria-selected="false" data-sig="dev" type="button">SIG DEV</button>
+          <button class="sig-tab" role="tab" aria-selected="false" data-sig="glitch" type="button">SIG Glitch</button>
+        </div>
+
+        <article id="sig-panel" class="sig-panel" role="tabpanel" aria-live="polite">
+          <div class="sig-panel-main">
+            <span id="sig-tag" class="pill">Artificial Intelligence &amp; ML</span>
+            <h3 id="sig-title">SIG AI — Intelligent Systems &amp; Applied Research</h3>
+            <p id="sig-desc">
+              Master machine learning foundations, neural architectures, LLM tooling,
+              and reproducible research workflows through weekly paper readings and Kaggle sprints.
+            </p>
+            <div id="sig-stack" class="tag-row"></div>
+          </div>
+          <aside class="sig-panel-meta">
+            <p class="meta-label">Weekly Rhythm</p>
+            <p id="sig-schedule" class="meta-value">Wednesdays · 4:30 PM · Lab 2</p>
+            <p class="meta-label">Beginner Entry</p>
+            <p id="sig-entry" class="meta-value">Python + NumPy Basics</p>
+            <a class="btn btn-primary btn-sm" href="#join">Apply for this SIG</a>
+          </aside>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Events and Workshops -->
+    <section id="events" class="section">
+      <div class="container">
+        <header class="section-header section-header-row">
+          <div>
+            <p class="eyebrow">03 · EVENTS &amp; WORKSHOPS</p>
+            <h2>Flagships &amp; hands-on sessions</h2>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter events">
+            <button class="filter-btn is-active" data-event-filter="all" type="button">All</button>
+            <button class="filter-btn" data-event-filter="upcoming" type="button">Upcoming</button>
+            <button class="filter-btn" data-event-filter="flagship" type="button">Flagship</button>
+          </div>
+        </header>
+
+        <div id="events-grid" class="card-grid cols-3"></div>
+      </div>
+    </section>
+
+    <!-- 5. Projects and Achievements -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">04 · PROJECTS &amp; ACHIEVEMENTS</p>
+          <h2>From campus prototypes to national podiums</h2>
+        </header>
+
+        <div class="card-grid cols-2">
+          <article class="card">
+            <span class="pill pill-success">National Milestone</span>
+            <h3>ICPC Regional Finalists &amp; SIH Winners</h3>
+            <p>
+              Student teams mentored through SIG DEV and algorithmic bootcamps regularly
+              advance to ICPC regionals and Smart India Hackathon finals.
+            </p>
+          </article>
+          <article class="card">
+            <span class="pill pill-purple">Security &amp; Open Source</span>
+            <h3>c0c0n CTF &amp; Chapter Utility Suite</h3>
+            <p>
+              Award-winning cybersecurity teams alongside student-built tools such as
+              the ACM Attendance Management System and SIG learning hubs.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Team Members -->
+    <section id="team" class="section">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">05 · TEAM MEMBERS</p>
+          <h2>Faculty guidance &amp; student leadership</h2>
+        </header>
+
+        <div class="card-grid cols-4">
+          <article class="card team-card">
+            <div class="avatar" aria-hidden="true">FA</div>
+            <h3>Faculty Mentor</h3>
+            <p class="role">Chapter Advisor</p>
+            <p class="muted">Academic &amp; ACM India liaison</p>
+          </article>
+          <article class="card team-card">
+            <div class="avatar" aria-hidden="true">CC</div>
+            <h3>Chapter Chair</h3>
+            <p class="role">Executive Core</p>
+            <p class="muted">Chapter operations &amp; outreach</p>
+          </article>
+          <article class="card team-card">
+            <div class="avatar" aria-hidden="true">DL</div>
+            <h3>SIG DEV Lead</h3>
+            <p class="role">Web &amp; Mobile</p>
+            <p class="muted">Full-stack labs &amp; code reviews</p>
+          </article>
+          <article class="card team-card">
+            <div class="avatar" aria-hidden="true">CL</div>
+            <h3>SIG Cyber Lead</h3>
+            <p class="role">Security &amp; CTF</p>
+            <p class="muted">Workshops &amp; competitive CTFs</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Learning Resources -->
+    <section id="resources" class="section section-alt">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">06 · LEARNING RESOURCES</p>
+          <h2>Curated paths to go from Day 1 to shipping</h2>
+        </header>
+
+        <div class="resource-list">
+          <article class="resource-row">
+            <div>
+              <h3>SIG DEV Starter Track</h3>
+              <p class="muted">HTML/CSS, Modern JS, Node.js + Express, PostgreSQL &amp; Git workflows.</p>
+            </div>
+            <span class="pill">Beginner Friendly</span>
+          </article>
+          <article class="resource-row">
+            <div>
+              <h3>Bridge Courses &amp; Competitive Coding</h3>
+              <p class="muted">Structured problem sets, Project Euler tracks, and ICPC prep guides.</p>
+            </div>
+            <span class="pill">Algorithms</span>
+          </article>
+          <article class="resource-row">
+            <div>
+              <h3>ACM Digital Library &amp; GitHub Hub</h3>
+              <p class="muted">Access peer-reviewed computing papers and chapter open-source repositories.</p>
+            </div>
+            <span class="pill">Research &amp; OSS</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Contact and Join ACM -->
+    <section id="join" class="section">
+      <div class="container join-grid">
+        <div>
+          <p class="eyebrow">07 · CONTACT &amp; JOIN ACM</p>
+          <h2>Ready to join a SIG?</h2>
+          <p class="lead">
+            Submit your interest below. In the recruitment workflow, applicants pick one
+            SIG track, complete a practical starter task, and present it in a brief technical review.
+          </p>
+          <ul class="checklist">
+            <li>Step 1: Choose your primary SIG</li>
+            <li>Step 2: Complete the recruitment task cleanly</li>
+            <li>Step 3: Discuss your architecture with mentors</li>
+          </ul>
+        </div>
+
+        <form id="join-form" class="card form-card" novalidate>
+          <h3>Express Interest / Contact</h3>
+          <label class="field">
+            <span>Full Name</span>
+            <input type="text" name="fullName" autocomplete="name" required placeholder="Bal Govind B">
+          </label>
+          <label class="field">
+            <span>Roll Number</span>
+            <input type="text" name="rollNo" required placeholder="AM.SC.U4CSE25028">
+          </label>
+          <label class="field">
+            <span>Preferred SIG</span>
+            <select name="sig" required>
+              <option value="">Select a SIG...</option>
+              <option value="SIG DEV">SIG DEV (Web &amp; App)</option>
+              <option value="SIG AI">SIG AI (AI / ML)</option>
+              <option value="SIG Cyber">SIG Cyber (Security)</option>
+              <option value="SIG Glitch">SIG Glitch (Game Dev)</option>
+            </select>
+          </label>
+          <button class="btn btn-primary" type="submit">Submit Interest</button>
+          <p id="join-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>ACM Student Chapter Portal Redesign · Prototype by Bal Govind B (AM.SC.U4CSE25028)</p>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- Event Details Modal -->
+  <dialog id="event-dialog" class="modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="modal-tag" class="pill">Workshop</span>
+        <button id="modal-close" class="btn btn-secondary btn-sm" type="button">Close</button>
+      </div>
+      <h3 id="modal-title">Event Title</h3>
+      <p id="modal-meta" class="muted"></p>
+      <p id="modal-body"></p>
+      <div class="modal-actions">
+        <a id="modal-cta" class="btn btn-primary" href="#join">Register Interest</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>

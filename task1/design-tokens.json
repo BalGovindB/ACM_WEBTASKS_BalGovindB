@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "theme": "Option A - ACM Obsidian & Cyan",
+    "author": "Bal Govind B (AM.SC.U4CSE25028)"
+  },
+  "colors": {
+    "bgCanvas": "#0B1120",
+    "bgSurface": "#111827",
+    "bgElevated": "#1E293B",
+    "borderSubtle": "#334155",
+    "textPrimary": "#F8FAFC",
+    "textSecondary": "#94A3B8",
+    "accentPrimary": "#38BDF8",
+    "accentPrimaryHover": "#0EA5E9",
+    "accentBrandBlue": "#2563EB",
+    "accentSuccess": "#10B981",
+    "accentWarning": "#F59E0B",
+    "accentPurple": "#8B5CF6",
+    "accentError": "#EF4444"
+  },
+  "typography": {
+    "fontDisplay": "Space Grotesk, system-ui, sans-serif",
+    "fontBody": "Inter, system-ui, sans-serif",
+    "fontMono": "JetBrains Mono, monospace",
+    "scale": {
+      "h1Desktop": "56px",
+      "h1Mobile": "36px",
+      "h2Desktop": "36px",
+      "h2Mobile": "28px",
+      "h3": "22px",
+      "body": "16px",
+      "small": "14px",
+      "caption": "12px"
+    }
+  },
+  "spacing": {
+    "xs": "4px",
+    "sm": "8px",
+    "md": "16px",
+    "lg": "24px",
+    "xl": "32px",
+    "2xl": "48px",
+    "sectionYDesktop": "96px",
+    "sectionYMobile": "64px"
+  },
+  "radii": {
+    "sm": "6px",
+    "md": "12px",
+    "lg": "16px",
+    "full": "9999px"
+  },
+  "breakpoints": {
+    "mobile": "375px",
+    "tablet": "768px",
+    "desktop": "1440px"
+  }
+}
