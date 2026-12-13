@@ -1,0 +1,4 @@
+ACM Student Chapter - Web SIG Recruitment Task 2
+Student: Bal Govind B
+Roll No: AM.SC.U4CSE25028
+Purpose: Sample object uploaded to Google Cloud Storage bucket.
