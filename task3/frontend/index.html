@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACM Tech Event &amp; Workshop RSVP Manager</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <p class="eyebrow">ACM STUDENT CHAPTER · TASK 3</p>
+        <h1 class="brand-title">Event &amp; Workshop RSVP Hub</h1>
+      </div>
+
+      <div id="auth-controls" class="auth-controls">
+        <span id="user-badge" class="user-badge hidden"></span>
+        <button id="open-auth-btn" class="btn btn-primary" type="button">Sign In / Register</button>
+        <button id="logout-btn" class="btn btn-secondary hidden" type="button">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Status Feedback Bar -->
+    <div id="status-banner" class="banner hidden" role="status" aria-live="polite">
+      <span id="status-message"></span>
+      <button id="status-close" class="banner-close" type="button" aria-label="Dismiss message">x</button>
+    </div>
+
+    <div id="loading-bar" class="loading-bar hidden" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Loading data from server...</span>
+    </div>
+
+    <!-- Filters & Search -->
+    <section class="panel controls-panel" aria-label="Filter events">
+      <form id="filter-form" class="filter-row">
+        <label class="field grow">
+          <span>Search Events</span>
+          <input id="search-input" type="search" placeholder="Search by title, description, or venue...">
+        </label>
+        <label class="field">
+          <span>SIG Track</span>
+          <select id="sig-filter">
+            <option value="All">All SIGs</option>
+            <option value="SIG DEV">SIG DEV</option>
+            <option value="SIG AI">SIG AI</option>
+            <option value="SIG Cyber">SIG Cyber</option>
+            <option value="SIG Glitch">SIG Glitch</option>
+            <option value="General">General</option>
+          </select>
+        </label>
+        <button class="btn btn-secondary" type="submit">Apply Filter</button>
+      </form>
+    </section>
+
+    <div class="workspace-grid">
+      <!-- Events Feed -->
+      <section aria-labelledby="events-heading">
+        <div class="section-head">
+          <h2 id="events-heading">Upcoming Events &amp; Workshops</h2>
+          <span id="events-count" class="muted"></span>
+        </div>
+        <div id="events-list" class="events-grid"></div>
+      </section>
+
+      <!-- Side Column: Create/Edit Form + My RSVPs -->
+      <aside class="side-column">
+        <section class="panel">
+          <div class="section-head">
+            <h2 id="event-form-heading">Create Event</h2>
+            <button id="cancel-edit-btn" class="btn btn-secondary btn-sm hidden" type="button">Cancel Edit</button>
+          </div>
+          <p id="form-auth-hint" class="muted small">Sign in to create or edit your own events.</p>
+
+          <form id="event-form" class="stack-form">
+            <input id="editing-event-id" type="hidden">
+            <label class="field">
+              <span>Title</span>
+              <input id="ev-title" type="text" required minlength="3" placeholder="e.g., Express & PostgreSQL Bootcamp">
+            </label>
+            <label class="field">
+              <span>SIG</span>
+              <select id="ev-sig" required>
+                <option value="SIG DEV">SIG DEV</option>
+                <option value="SIG AI">SIG AI</option>
+                <option value="SIG Cyber">SIG Cyber</option>
+                <option value="SIG Glitch">SIG Glitch</option>
+                <option value="General">General</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Venue</span>
+              <input id="ev-venue" type="text" required placeholder="e.g., Amrita Lab A-204">
+            </label>
+            <div class="two-col">
+              <label class="field">
+                <span>Date &amp; Time</span>
+                <input id="ev-date" type="datetime-local" required>
+              </label>
+              <label class="field">
+                <span>Capacity</span>
+                <input id="ev-capacity" type="number" min="1" max="5000" value="40" required>
+              </label>
+            </div>
+            <label class="field">
+              <span>Description</span>
+              <textarea id="ev-description" rows="3" required minlength="10" placeholder="What attendees will build or learn..."></textarea>
+            </label>
+            <button id="event-submit-btn" class="btn btn-primary" type="submit">Publish Event</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="section-head">
+            <h2>My RSVPs</h2>
+            <button id="refresh-rsvps-btn" class="btn btn-secondary btn-sm hidden" type="button">Refresh</button>
+          </div>
+          <div id="my-rsvps-list" class="rsvp-list">
+            <p class="muted small">Sign in to view and manage your event registrations.</p>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Auth Modal -->
+  <dialog id="auth-dialog" class="modal" closedby="any" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <div class="section-head">
+        <h2 id="auth-modal-title">Sign In</h2>
+        <button id="close-auth-btn" class="btn btn-secondary btn-sm" type="button">Close</button>
+      </div>
+
+      <div class="tab-row">
+        <button id="tab-login" class="btn btn-primary btn-sm" type="button">Sign In</button>
+        <button id="tab-register" class="btn btn-secondary btn-sm" type="button">Create Account</button>
+      </div>
+
+      <form id="login-form" class="stack-form">
+        <label class="field">
+          <span>Email</span>
+          <input id="login-email" name="email" type="email" autocomplete="username" spellcheck="false" required placeholder="you@example.com">
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="6">
+        </label>
+        <button class="btn btn-primary" type="submit">Sign In</button>
+      </form>
+
+      <form id="register-form" class="stack-form hidden">
+        <label class="field">
+          <span>Full Name</span>
+          <input id="reg-name" name="name" type="text" autocomplete="name" required minlength="2" placeholder="Bal Govind B">
+        </label>
+        <label class="field">
+          <span>Roll Number</span>
+          <input id="reg-roll" name="rollNo" type="text" required placeholder="AM.SC.U4CSE25028">
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input id="reg-email" name="email" type="email" autocomplete="username" spellcheck="false" required placeholder="you@example.com">
+        </label>
+        <label class="field">
+          <span>Password (min 6 chars)</span>
+          <input id="reg-password" name="password" type="password" autocomplete="new-password" required minlength="6">
+        </label>
+        <button class="btn btn-primary" type="submit">Create Account</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Event Detail & Attendees Modal -->
+  <dialog id="detail-dialog" class="modal" closedby="any" aria-labelledby="detail-title">
+    <div class="modal-card">
+      <div class="section-head">
+        <h2 id="detail-title">Event Details</h2>
+        <button id="detail-close" class="btn btn-secondary btn-sm" type="button">Close</button>
+      </div>
+      <p id="detail-meta" class="muted small"></p>
+      <p id="detail-desc"></p>
+      <h3 style="margin: 12px 0 8px; font-size: 1rem;">Registered Participants</h3>
+      <div id="detail-attendees" class="rsvp-list"></div>
+    </div>
+  </dialog>
+
+  <!-- Delete Confirmation Modal -->
+  <dialog id="confirm-dialog" class="modal" closedby="any" aria-labelledby="confirm-title">
+    <div class="modal-card">
+      <h2 id="confirm-title">Confirm Action</h2>
+      <p id="confirm-text" class="muted"></p>
+      <div class="modal-actions">
+        <button id="confirm-cancel" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="confirm-ok" class="btn btn-danger" type="button">Delete</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
