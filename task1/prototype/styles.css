@@ -225,6 +225,24 @@ h2 {
   margin-top: 24px;
 }
 
+.hero-illustration {
+  display: block;
+  width: min(420px, 100%);
+  height: auto;
+  margin-top: 22px;
+}
+
+.icon-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--accent-primary);
+  margin-bottom: 14px;
+}
+
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
