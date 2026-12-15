@@ -4,7 +4,8 @@
 - **8-Section Linear + Anchor Architecture:** Structured the landing flow in a clear narrative order (*Mission -> SIGs -> Events -> Proof/Projects -> People -> Resources -> Join*) so first-year students never get lost hunting through nested submenus.
 - **3 Palette & Typography Options Provided:** Chose **Option A (ACM Obsidian & Cyan)** as the primary token set because dark slate `#0B1120` paired with sky cyan `#38BDF8` keeps WCAG AA contrast (>= 6:1 on body text) while avoiding harsh pure-black glare.
 - **Interactive HTML/CSS/JS Reference Prototype (`prototype/`):** Built a lightweight zero-dependency prototype alongside the Figma checklist so every spacing rule, hover transition, modal interaction, and responsive breakpoint (`375px`, `768px`, `1440px`) can be tested directly in Chrome DevTools before locking components in Figma.
-- **Accessibility by Default:** Added skip-to-content navigation, semantic `<header>/<main>/<section>/<footer>` landmarks, keyboard-closable `<dialog>` modal, `aria-selected` tabs for SIG switching, and `@media (prefers-reduced-motion: reduce)` guards.
+- **Accessibility by Default:** Added skip-to-content navigation, semantic `<header>/<main>/<section>/<footer>` landmarks, keyboard-closable `<dialog>` modal (`closedby="any"` + Safari backdrop fallback + `overscroll-behavior: contain`), `aria-selected` tabs for SIG switching, and `@media (prefers-reduced-motion: reduce)` guards.
+- **Reusable Vector Icon Set (`assets/`):** Exported standalone SVG icons (`hero-network.svg`, `icon-mentorship.svg`, `icon-opensource.svg`, `icon-global.svg`) matching the prototype so they can be dropped directly into Figma frames.
 
 ## Problems Considered & Solutions
 1. **Problem:** Showing all 4 SIGs + their sub-topics + learning tracks at once creates massive vertical clutter on mobile (`375px`).

@@ -86,9 +86,9 @@ All tokens are exported in [`design-tokens.json`](./design-tokens.json).
 
 ---
 
-## 5. Interactive Reference Prototype
+## 5. Interactive Reference Prototype & Vector Assets
 
-Open [`prototype/index.html`](./prototype/index.html) directly in any browser (or serve locally) to inspect the working responsive layout, SIG switcher, event filters, accessible modal, and reduced-motion-safe hover transitions across desktop, tablet, and mobile sizes.
+Open [`prototype/index.html`](./prototype/index.html) directly in any browser (or serve locally) to inspect the working responsive layout, SIG switcher, event filters, accessible modal, and reduced-motion-safe hover transitions across desktop, tablet, and mobile sizes. Standalone vector assets ready to drag into Figma are available in [`assets/`](./assets).
 
 ---
 
