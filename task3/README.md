@@ -1,8 +1,9 @@
 # Task 3 — Tech Event & Workshop RSVP Manager
 
 - **Author:** Bal Govind B (`AM.SC.U4CSE25028`)
-- **Live Frontend (Vercel):** `<PASTE_VERCEL_URL>`
+- **Live Frontend (Vercel):** https://acm-webtasks-task3.vercel.app
 - **Live Backend (Render):** https://acm-webtasks-balgovindb-1.onrender.com
+- **Demo Credentials:** `bal@acm.local` / `acm12345` *(note: Render free tier may take ~30–50s to wake on first request)*
 
 ---
 

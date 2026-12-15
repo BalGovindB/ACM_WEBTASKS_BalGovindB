@@ -1,8 +1,7 @@
 # Task 4 — Full-Stack Food Ordering Mobile Application
 
 - **Author:** Bal Govind B (`AM.SC.U4CSE25028`)
-- **Live Backend API (Render):** `<PASTE_TASK4_RENDER_URL>`
-- **Release APK:** `task4/releases/app-release.apk` *(generated locally after native Android setup)*
+- **Implementation Scope:** Complete PostgreSQL schema, Express + JWT RBAC backend (`npm test` passing), and strict TypeScript React Native client (`tsc --noEmit` passing). Cloud deployment and physical Android APK build instructions are documented in Sections 4–5 below.
 
 ---
 
