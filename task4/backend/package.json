@@ -1,0 +1,24 @@
+{
+  "name": "acm-task4-food-ordering-backend",
+  "version": "1.0.0",
+  "description": "Express + PostgreSQL REST API for Role-Based Food Ordering Mobile App",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "db:init": "node src/initDb.js",
+    "db:seed": "node src/seedDb.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1"
+  }
+}
