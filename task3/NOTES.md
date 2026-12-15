@@ -5,7 +5,8 @@
 - **3-Table Normalized Schema:** `users`, `events`, and `registrations` form a clean many-to-many relationship (`users` <-> `events` via `registrations`). Using `UNIQUE(user_id, event_id)` enforces one registration per user per event at the database layer, not just in JavaScript.
 - **Ownership Authorization (`403 Forbidden`):** Even though any logged-in student can create events or RSVP, only the creator (`created_by === req.user.id`) can `PUT`/`DELETE` an event, and only the registrant (`user_id === req.user.id`) can `PUT`/`DELETE` their RSVP.
 - **Separate `app.js` and `server.js`:** Allows importing `app` cleanly in test scripts without binding a network port automatically.
-- **XSS-Safe DOM Rendering:** Frontend builds cards with `document.createElement()` and `.textContent` instead of raw template string `innerHTML`, preventing stored XSS if an event title/description contains `<script>` tags.
+- **XSS-Safe DOM Rendering & Accessible Modals:** Frontend builds cards with `document.createElement()` and `.textContent` instead of raw template string `innerHTML`, preventing stored XSS if an event title/description contains `<script>` tags. Dialogs use `closedby="any"` (with backdrop fallback), `overscroll-behavior: contain`, and `close` event cleanup so pressing `Esc` never leaves confirmation promises unresolved.
+- **Capacity Protection on Edits:** `PUT /api/events/:id` checks existing `confirmed` registrations so an organizer cannot shrink event capacity below the number of already-confirmed attendees (`400`).
 
 ## Problems Anticipated & How They Are Solved
 1. **CORS Blocking Between Vercel & Render:**

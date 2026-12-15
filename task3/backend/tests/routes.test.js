@@ -101,6 +101,21 @@ test("Task 3 Express routes enforce auth, ownership (403), validation (400), and
       return { rows: [] };
     }
 
+    if (sql.includes("FROM registrations r") && sql.includes("WHERE r.user_id = $1")) {
+      return {
+        rows: [
+          {
+            id: 50,
+            event_id: 10,
+            status: "confirmed",
+            notes: "Laptop",
+            event_title: "Express CRUD Workshop",
+            sig: "SIG DEV",
+          },
+        ],
+      };
+    }
+
     if (sql.includes("INSERT INTO events")) {
       return {
         rows: [
@@ -147,7 +162,7 @@ test("Task 3 Express routes enforce auth, ownership (403), validation (400), and
 
     if (sql.includes("SELECT id, capacity FROM events WHERE id = $1") || sql.includes("SELECT capacity FROM events WHERE id = $1")) {
       if (params[0] === 999) return { rows: [] };
-      return { rows: [{ id: params[0], capacity: 1 }] };
+      return { rows: [{ id: params[0], capacity: 5 }] };
     }
 
     if (sql.includes("SELECT id FROM registrations WHERE user_id = $1 AND event_id = $2")) {
@@ -155,7 +170,7 @@ test("Task 3 Express routes enforce auth, ownership (403), validation (400), and
     }
 
     if (sql.includes("COUNT(*)::int AS count FROM registrations")) {
-      return { rows: [{ count: 1 }] };
+      return { rows: [{ count: 5 }] };
     }
 
     if (sql.includes("INSERT INTO registrations")) {
@@ -226,6 +241,14 @@ test("Task 3 Express routes enforce auth, ownership (403), validation (400), and
     const listRes = await fetch(`${baseUrl}/api/events?sig=SIG%20DEV`);
     assert.equal(listRes.status, 200);
 
+    const detailRes = await fetch(`${baseUrl}/api/events/10`);
+    assert.equal(detailRes.status, 200);
+
+    const myRsvpsRes = await fetch(`${baseUrl}/api/registrations/my`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    assert.equal(myRsvpsRes.status, 200);
+
     const missingRes = await fetch(`${baseUrl}/api/events/999`);
     assert.equal(missingRes.status, 404);
 
@@ -269,6 +292,23 @@ test("Task 3 Express routes enforce auth, ownership (403), validation (400), and
       }),
     });
     assert.equal(forbiddenEdit.status, 403);
+
+    const lowerCapEdit = await fetch(`${baseUrl}/api/events/10`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        title: "Too Small",
+        sig: "SIG DEV",
+        description: "Capacity below confirmed count should fail.",
+        venue: "Lab 3",
+        eventDate: "2026-12-25T10:00:00.000Z",
+        capacity: 2,
+      }),
+    });
+    assert.equal(lowerCapEdit.status, 400);
 
     const updateEvent = await fetch(`${baseUrl}/api/events/10`, {
       method: "PUT",

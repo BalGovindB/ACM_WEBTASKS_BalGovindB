@@ -129,6 +129,17 @@ router.put("/:id", requireAuth, async (req, res, next) => {
     const { data, error } = validateEventInput(req.body);
     if (error) return res.status(400).json({ error });
 
+    const confirmedRes = await query(
+      "SELECT COUNT(*)::int AS count FROM registrations WHERE event_id = $1 AND status = 'confirmed'",
+      [eventId]
+    );
+    const confirmedCount = confirmedRes.rows[0].count;
+    if (data.capacity < confirmedCount) {
+      return res.status(400).json({
+        error: `Capacity cannot be less than currently confirmed attendees (${confirmedCount}).`,
+      });
+    }
+
     const updated = await query(
       `UPDATE events
        SET title = $1, sig = $2, description = $3, venue = $4, event_date = $5, capacity = $6

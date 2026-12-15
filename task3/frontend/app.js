@@ -103,18 +103,26 @@ function confirmAction(message) {
     el.confirmText.textContent = message;
     el.confirmDialog.showModal();
 
+    let settled = false;
     const cleanup = (result) => {
+      if (settled) return;
+      settled = true;
       el.confirmOk.removeEventListener("click", onOk);
       el.confirmCancel.removeEventListener("click", onCancel);
-      el.confirmDialog.close();
+      el.confirmDialog.removeEventListener("close", onDialogClose);
+      if (el.confirmDialog.open) {
+        el.confirmDialog.close();
+      }
       resolve(result);
     };
 
     const onOk = () => cleanup(true);
     const onCancel = () => cleanup(false);
+    const onDialogClose = () => cleanup(false);
 
     el.confirmOk.addEventListener("click", onOk);
     el.confirmCancel.addEventListener("click", onCancel);
+    el.confirmDialog.addEventListener("close", onDialogClose);
   });
 }
 
@@ -166,6 +174,7 @@ function startEditingEvent(ev) {
   el.eventFormHeading.textContent = `Edit Event #${ev.id}`;
   el.eventSubmitBtn.textContent = "Save Changes";
   el.cancelEditBtn.classList.remove("hidden");
+  el.eventForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
   el.evTitle.focus();
 }
 
@@ -535,7 +544,7 @@ function setupListeners() {
   el.detailClose.addEventListener("click", () => el.detailDialog.close());
 
   if (!("closedBy" in HTMLDialogElement.prototype)) {
-    [el.authDialog, el.detailDialog].forEach((dlg) => {
+    [el.authDialog, el.detailDialog, el.confirmDialog].forEach((dlg) => {
       dlg.addEventListener("click", (e) => {
         if (e.target !== dlg) return;
         const rect = dlg.getBoundingClientRect();
